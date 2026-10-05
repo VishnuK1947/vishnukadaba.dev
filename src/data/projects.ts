@@ -24,6 +24,14 @@ export const projects: Project[] = [
     achievement: '8VC x Llama Hackathon 1st Place',
   },
   {
+    name: 'Mirage',
+    description:
+      'AI ad studio that turns product context into editable campaign creatives through a conversational canvas.',
+    url: 'https://trymirage.vercel.app/',
+    image: '/mirage.png',
+    achievement: 'Built for fun',
+  },
+  {
     name: 'Vector',
     description:
       'AI Action-Copilot for In-App Support, enabling users to get instant help and support within applications.',

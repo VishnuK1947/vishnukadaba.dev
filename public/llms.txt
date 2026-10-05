@@ -66,6 +66,12 @@ URL: https://devpost.com/software/claude-cortex
 An operating-system-level AI agent that autonomously completes tasks and automates background workflows.
 URL: https://intervene-smoky.vercel.app
 
+### Mirage [Built for fun]
+
+An AI ad studio that turns product context into editable campaign creatives through a conversational canvas.
+URL: https://trymirage.vercel.app/
+Source: https://github.com/VishnuK1947/mirage
+
 ### Vector [LavaLab Demo Day Winner]
 
 An AI action copilot for in-application support that helps users complete workflows directly within software products.
