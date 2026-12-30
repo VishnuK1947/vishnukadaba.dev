@@ -40,8 +40,8 @@ Zen Maru Gothic, regular weight, in three sizes:
 | 12px | Labels, notes, cards |
 
 - Letter spacing is 0.03em for body text, 0.08em for the name and 0.2em for labels.
-- The bio, row details, notes and captions are shown in lowercase with CSS, so write them in normal case in
-  the source. Labels are written in lowercase. Row names and card descriptions keep their case.
+- The bio, row details, notes, card descriptions and captions are shown in lowercase with CSS, so write
+  them in normal case in the source. Labels are written in lowercase. Row names keep their case.
 - Company names in the bio use their own colors and typeface (`BrandName.tsx`): Google in Google Sans,
   Lemma in Hanken Grotesk and Expedia in Figtree. The last two stand in for paid typefaces.
   `font-size-adjust` keeps them the same visual size as the text around them.
