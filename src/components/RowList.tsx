@@ -3,9 +3,19 @@ import type { Row } from '../data/cards';
 import { AsciiBorder } from './AsciiBorder';
 import { CardContent, CardLink } from './HoverCard';
 
-/** Rows that link out and open a card. On touch, the card opens under the row with its own link. */
-export function RowList({ rows, visibleCount = rows.length }: { rows: Row[]; visibleCount?: number }) {
-  const [tapped, setTapped] = useState<string | null>(null);
+interface RowListProps {
+  rows: Row[];
+  visibleCount?: number;
+  /** On touch, a tap opens the card under its row, until that row is tapped again, instead of following the link. */
+  expandOnTap?: boolean;
+}
+
+/** Rows that link out and open a card on hover. */
+export function RowList({ rows, visibleCount = rows.length, expandOnTap = false }: RowListProps) {
+  const [expanded, setExpanded] = useState<string[]>([]);
+
+  const toggle = (name: string) =>
+    setExpanded(names => (names.includes(name) ? names.filter(other => other !== name) : [...names, name]));
 
   useEffect(() => {
     rows.slice(0, visibleCount).forEach(row => {
@@ -21,7 +31,7 @@ export function RowList({ rows, visibleCount = rows.length }: { rows: Row[]; vis
             href={row.link}
             card={row.card}
             className="group grid grid-cols-[1fr_auto] gap-x-3 leading-[48px] page:grid-cols-[120px_1fr_auto] page:gap-x-6 page:leading-[40px]"
-            onTap={() => setTapped(tapped === row.name ? null : row.name)}
+            onTap={expandOnTap ? () => toggle(row.name) : undefined}
           >
             <span
               className={`whitespace-nowrap transition-colors group-hover:text-manta group-focus-visible:text-manta ${
@@ -37,7 +47,7 @@ export function RowList({ rows, visibleCount = rows.length }: { rows: Row[]; vis
               {row.note}
             </span>
           </CardLink>
-          {tapped === row.name && (
+          {expanded.includes(row.name) && (
             <div className="card relative mb-5 mt-1 max-w-[360px]">
               <CardContent card={row.card} />
               <AsciiBorder />
