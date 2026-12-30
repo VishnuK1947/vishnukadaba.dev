@@ -32,7 +32,7 @@ export function Bio() {
         </h1>
         <p>Based in Los Angeles. Senior studying CECS at USC on a full scholarship.</p>
         <p>
-          I've worked at{' '}
+          I've worked in engineering at{' '}
           <BioLink row="Google">
             <BrandName name="Google" />
           </BioLink>
