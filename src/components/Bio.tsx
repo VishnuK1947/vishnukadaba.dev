@@ -52,10 +52,6 @@ export function Bio() {
           am inspired by taste: what you pay attention to becomes what you build, and that's the biggest leverage there
           is.
         </p>
-        <p>
-          The manta is here as a reminder that a being can know itself in the silence of the deep, with no audience, and
-          still be complete.
-        </p>
       </div>
     </section>
   );
