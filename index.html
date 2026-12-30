@@ -6,23 +6,44 @@
     <link rel="alternate" type="text/plain" href="/llms.txt" title="LLM-readable profile" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
-    <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
-    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
-    <link href="https://fonts.googleapis.com/css2?family=Share+Tech&display=swap" rel="stylesheet">
-    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400..900&display=swap" rel="stylesheet">
-    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&display=swap" rel="stylesheet">
-    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@200..800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic&display=swap" rel="stylesheet" />
+    <!-- Only the letters of the company names in the bio. -->
+    <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@500&family=Google+Sans:wght@500&family=Hanken+Grotesk:wght@500&text=adegilmopx&display=swap" rel="stylesheet" />
+    <!-- Only the three characters the intro paints. -->
+    <link href="https://fonts.googleapis.com/css2?family=Yuji+Boku&text=%E3%83%9E%E3%83%B3%E3%82%BF&display=block" rel="stylesheet" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Vishnu Kadaba</title>
+    <script>
+      // Hide the page before first paint only when the intro will play: on the first load of a visit
+      // and on every reload, home page, motion allowed.
+      (function () {
+        var page = document.documentElement;
+        try {
+          var reloaded = performance.getEntriesByType('navigation')[0].type === 'reload';
+          if (location.pathname !== '/' || location.hash) return;
+          if (sessionStorage.getItem('intro-seen') && !reloaded) return;
+          sessionStorage.setItem('intro-seen', '1');
+        } catch (error) {
+          return;
+        }
+        if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+        // AI agents and crawlers read or screenshot the page right away, so give it to them as is.
+        if (navigator.webdriver || /bot|crawl|spider|headless/i.test(navigator.userAgent)) return;
+        page.classList.add('intro');
+        // The manta lands beside the name, so start at the top instead of the last scroll position.
+        history.scrollRestoration = 'manual';
+        // Never leave the page hidden if the app fails to load. Once the intro has taken over, it
+        // reveals the page itself, even if it had to wait for a background tab to be opened.
+        setTimeout(function () {
+          if (!page.dataset.introReady) page.classList.remove('intro');
+        }, 5000);
+      })();
+    </script>
     <noscript>
       <style>
-        /* Framer Motion starts content transparent; keep it readable without JS. */
-        #root [style] {
-          opacity: 1 !important;
-          filter: none !important;
-          transform: none !important;
-        }
-        #root button[aria-label^="Scroll"] { display: none !important; }
+        /* The full project list is in the HTML; show it when the button can't. */
+        #projects li[hidden] { display: list-item !important; }
+        #projects [data-more] { display: none !important; }
       </style>
     </noscript>
   </head>

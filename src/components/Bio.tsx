@@ -1,83 +1,57 @@
-import { motion } from 'framer-motion';
-import { fadeIn, staggerChildren } from '../data/animations';
+import type { ReactNode } from 'react';
+import { portrait, projectRows, workRows } from '../data/cards';
+import { BrandName } from './BrandName';
+import { CardLink, CardText } from './HoverCard';
+import { Manta } from './Manta';
+
+const rows = [...workRows, ...projectRows];
+
+/** Links a name in the bio to the same place, with the same card, as its row below. */
+function BioLink({ row: name, children = name }: { row: string; children?: ReactNode }) {
+  const row = rows.find(item => item.name === name)!;
+  return (
+    <CardLink
+      href={row.link}
+      card={row.card}
+      className="border-b border-line transition-colors hover:border-manta hover:text-manta focus-visible:text-manta"
+    >
+      {children}
+    </CardLink>
+  );
+}
 
 export function Bio() {
   return (
-    <motion.div
-      className="space-y-8 pb-12 pt-16 text-left font-manrope lowercase"
-      variants={staggerChildren}
-      initial="hidden"
-      animate="visible"
-    >
-      <motion.p variants={fadeIn} className="text-sm md:text-base">
-        Based in Los Angeles. studying cecs at USC on a full scholarship.
-      </motion.p>
-
-      <motion.p variants={fadeIn} className="text-sm md:text-base">
-        I've worked on{' '}
-        <a
-          href="https://www.google.com/ai"
-          className="border-b-2 border-dotted border-[#120315] hover:border-[#120315] transition-colors"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          AI Mode
-        </a>{' '}at Google and at{' '}
-        <a
-          href="https://www.uselemma.ai/"
-          className="border-b-2 border-dotted border-[#120315] hover:border-[#120315] transition-colors"
-          target="_blank"
-          rel="noopener noreferrer"
-        >Lemma (YC F25)</a>,{' '}
-        <a
-          href="https://www.expedia.com/"
-          className="border-b-2 border-dotted border-[#120315] hover:border-[#120315] transition-colors"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Expedia
-        </a>
-        ,{' '}
-        <a
-          href="https://www.vellum.ai/"
-          className="border-b-2 border-dotted border-[#120315] hover:border-[#120315] transition-colors"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Vellum
-        </a>
-        , and{' '}
-        <a
-          href="https://www.ushur.com/"
-          className="border-b-2 border-dotted border-[#120315] hover:border-[#120315] transition-colors"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Ushur
-        </a>
-        . I've also built products like{' '}
-        <a
-          href="https://usevector.vercel.app/"
-          className="border-b-2 border-dotted border-[#120315] hover:border-[#120315] transition-colors"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Vector
-        </a>{' '} and{' '}
-        <a
-          href="https://useideavine.com/"
-          className="border-b-2 border-dotted border-[#120315] hover:border-[#120315] transition-colors"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          IdeaVine
-        </a>{' '}for thousands of users. 
-      </motion.p>
-
-      <motion.p variants={fadeIn} className="text-sm md:text-base">
-        My mission is to build things that deeply impact millions of people,
-        bringing the world closer and forward.
-      </motion.p>
-    </motion.div>
+    <section id="about" className="band">
+      <Manta />
+      <div className="reveal mt-6 space-y-6 lowercase page:mt-0">
+        <h1 className="text-xl leading-8 tracking-[0.08em]">
+          <CardText card={portrait} className="transition-colors hover:text-manta">
+            Vishnu Kadaba
+          </CardText>
+        </h1>
+        <p>Based in Los Angeles. Studying CECS at USC on a full scholarship.</p>
+        <p>
+          I've worked at{' '}
+          <BioLink row="Google">
+            <BrandName name="Google" />
+          </BioLink>
+          ,{' '}
+          <BioLink row="Lemma">
+            <BrandName name="Lemma" />
+          </BioLink>
+          , and{' '}
+          <BioLink row="Expedia Group">
+            <BrandName name="Expedia" />
+          </BioLink>
+          . I've also built products like <BioLink row="Vector" /> and{' '}
+          <BioLink row="IdeaVine" /> for thousands of users.
+        </p>
+        <p>
+          My mission is to build things that deeply impact millions of people, bringing the world closer and forward. I
+          really care about taste. To me it's a way of paying attention, and I'm always inspired by it.
+        </p>
+      </div>
+    </section>
   );
 }

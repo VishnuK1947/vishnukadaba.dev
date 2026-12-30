@@ -1,5 +1,8 @@
 export interface Project {
   name: string;
+  tagline?: string;
+  /** Short form of the achievement, for the row. */
+  note: string;
   description: string;
   url: string;
   image: string;
@@ -9,114 +12,127 @@ export interface Project {
 export const projects: Project[] = [
   {
     name: 'Cortex',
-    description:
-      'A Secure Multi-Agent Reasoning-Action Engine that dynamically launches multiple task-based agents in parallel to complete complex tasks.',
+    tagline: 'Runs teams of AI agents in parallel',
+    note: '1st, Anthropic Hackathon',
+    description: 'Launches task-based agents in parallel to finish complex work, securely.',
     url: 'https://devpost.com/software/claude-cortex',
-    image: '/cortex.jpg',
+    image: '/previews/cortex.jpg',
     achievement: 'Anthropic Hackathon 1st Place',
   },
   {
     name: 'Intervene',
-    description:
-      'OS level AI agent that takes over and completes tasks for you, automating your workflow and increasing productivity.',
+    tagline: 'An AI agent for your operating system',
+    note: '1st, 8VC x Llama',
+    description: 'Takes over your computer and finishes tasks for you.',
     url: 'https://intervene-smoky.vercel.app',
-    image: '/intervene.png',
+    image: '/previews/intervene.jpg',
     achievement: '8VC x Llama Hackathon 1st Place',
   },
   {
     name: 'Mirage',
-    description:
-      'AI ad studio that turns product context into editable campaign creatives through a conversational canvas.',
+    tagline: 'An AI ad studio on a canvas',
+    note: 'Built for fun',
+    description: 'Turns product context into ads you can edit by talking.',
     url: 'https://trymirage.vercel.app/',
-    image: '/mirage.png',
+    image: '/previews/mirage.jpg',
     achievement: 'Built for fun',
   },
   {
     name: 'Vector',
-    description:
-      'AI Action-Copilot for In-App Support, enabling users to get instant help and support within applications.',
+    tagline: 'An AI copilot inside your product',
+    note: 'Lavalab winner',
+    description: 'Helps people get things done inside an app, not just find help.',
     url: 'https://usevector.vercel.app',
-    image: '/vector.png',
+    image: '/previews/vector.jpg',
     achievement: 'Lavalab Demo Day Winner',
   },
   {
     name: 'IdeaVine',
-    description:
-      'Multi-modal mindmapping tool designed to help you ideate freely and efficiently, organizing your thoughts and ideas into structured mindmaps.',
+    tagline: 'Mind maps you can talk to',
+    note: '1000+ users',
+    description: 'Think out loud and watch it become a mind map.',
     url: 'https://useideavine.com',
-    image: '/ideavine.png',
+    image: '/previews/ideavine.jpg',
     achievement: '1000+ active users',
   },
   {
     name: 'Handover',
-    description:
-      'AI-powered code documentation automation tool that generates comprehensive documentation for your codebase, improving maintainability and collaboration.',
+    tagline: 'Writes docs for your codebase',
+    note: 'SEP winner',
+    description: 'Reads a codebase and writes the documentation for it.',
     url: 'https://www.linkedin.com/company/stealth-startup-careers/posts/?feedView=all',
-    image: '/handover.png',
+    image: '/previews/handover.jpg',
     achievement: 'SEP Demo Day Winner',
   },
   {
     name: 'PalmLabs',
-    description:
-      'Computer Vision based ASL Learning Environment that lives in your browser as a chrome extension and seperate web browser.',
+    tagline: 'Learn sign language in the browser',
+    note: '1st, HackMIT track',
+    description: 'Computer vision that watches your hands and teaches you ASL.',
     url: 'https://www.youtube.com/watch?v=Exxy5Efu1_k',
-    image: '/palmlabs.png',
+    image: '/previews/palmlabs.jpg',
     achievement: 'HackMIT Education Track 1st Place',
   },
   {
     name: 'Capyble',
-    description:
-      'On-screen AI-powered focus companion that keeps your schedule and to-do list in mind using Gemini Vision Pro to keep you on track.',
+    tagline: 'An AI focus companion',
+    note: 'LAHacks winner',
+    description: 'Watches your screen and your to-do list, and keeps you on track.',
     url: 'https://www.youtube.com/watch?v=wMT5xClvbP8',
-    image: '/capyble.png',
+    image: '/previews/capyble.jpg',
     achievement: 'LAHacks Winner',
   },
   {
     name: 'NightShift',
-    description:
-      'Autonomous coding agent that builds, tests, and verifies full-stack changes in isolated sandboxes, then opens a pull request.',
+    tagline: 'A coding agent that tests its work',
+    note: 'YC Hackathon',
+    description: 'Builds and tests changes in a sandbox, then opens a pull request.',
     url: 'https://www.youtube.com/watch?v=CyjmEA6L1G0',
-    image: '/nightshift.png',
+    image: '/previews/nightshift.jpg',
     achievement: 'YC Hackathon',
   },
   {
     name: 'Folio',
-    description:
-      'Automatically copy expert trades with verified performance. Folio is an ecosystem that rewards both investors and copy traders.',
+    tagline: 'Copy trades from proven investors',
+    note: '100+ users',
+    description: 'Follow investors with verified results. Both sides are rewarded.',
     url: 'https://runfolio.vercel.app/',
-    image: '/folio.png',
+    image: '/previews/folio.jpg',
     achievement: '100+ active users',
   },
   {
     name: 'Fleet Commander',
-    description:
-      'Live observable, replayable deployment orchestration through multi-agent systems with universal logging for debugging and compliance.',
+    tagline: 'Replayable deployments, run by agents',
+    note: 'Finalist',
+    description: 'Agents run your deployments, and you can replay every step.',
     url: 'https://www.loom.com/share/862d49bd4d85453b9385c11c0c5c977b?sid=a57307e6-e708-4d4c-80bb-15cf66ce3934',
-    image: '/fleet-commander.png',
+    image: '/previews/fleet-commander.jpg',
     achievement: 'Agentic AI Hackathon Finalist',
   },
   {
     name: 'Vibe',
-    description:
-      'Vibe provides end-to-end, multi-agent ad generation. From market research to studio-quality video, capture your audience\'s vibe.',
+    tagline: 'Ads from research to video',
+    note: 'Finalist',
+    description: 'Agents that go from market research to a finished video ad.',
     url: 'https://adk-adgen.vercel.app/',
-    image: '/vibe.png',
+    image: '/previews/vibe.jpg',
     achievement: 'Google Hackathon Finalist',
   },
   {
     name: 'Athledger',
-    description:
-      'Blockchain-powered platform that empowers athletes to securely store, manage, and monetize their performance data.',
+    tagline: 'Athletes own their data',
+    note: 'Finalist',
+    description: 'Athletes store, manage and earn from their performance data.',
     url: 'https://www.youtube.com/watch?v=qeJAKmePK7s',
-    image: '/athledger.png',
+    image: '/previews/athledger.jpg',
     achievement: 'HackSC Blockchain Finalist',
   },
   {
     name: 'ML for Cheiloscopic Analysis',
-    description:
-      'Convolutional Neural Network to enable the determination of age and gender through cheiloscopic analysis (lip classification)',
+    note: 'Patented',
+    description: 'A neural network that estimates age and gender from lip patterns.',
     url: 'https://github.com/VishnuK1947',
-    image: '/cnn.png',
+    image: '/previews/cnn.jpg',
     achievement: 'Patented',
   },
 ];

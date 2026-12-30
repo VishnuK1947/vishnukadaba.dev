@@ -1,31 +1,12 @@
-import { motion } from 'framer-motion';
-import { fadeIn, staggerChildren } from '../data/animations';
-
 export function NotFound() {
   return (
-    <motion.main
-      className="mx-auto min-h-screen max-w-2xl px-5 pt-48 font-manrope lowercase"
-      variants={staggerChildren}
-      initial="hidden"
-      animate="visible"
-    >
-      <motion.p variants={fadeIn} className="mb-4 text-sm text-gray-500">
-        404
-      </motion.p>
-      <motion.h1 variants={fadeIn} className="text-3xl font-bold tracking-normal">
-        page not found.
-      </motion.h1>
-      <motion.p variants={fadeIn} className="mt-6 text-sm md:text-base">
-        this page doesn't exist or may have moved.
-      </motion.p>
-      <motion.div variants={fadeIn} className="mt-8">
-        <a
-          href="/"
-          className="border-b-2 border-dotted border-[#120315] transition-opacity hover:opacity-60"
-        >
-          go back home
-        </a>
-      </motion.div>
-    </motion.main>
+    <main className="mx-auto min-h-screen max-w-2xl px-6 pt-48 lowercase">
+      <p className="label">404</p>
+      <h1 className="mt-4 text-xl leading-8 tracking-[0.08em]">page not found.</h1>
+      <p className="mt-6">this page doesn't exist or may have moved.</p>
+      <a href="/" className="mt-8 inline-block border-b border-line transition-colors hover:border-manta">
+        go back home
+      </a>
+    </main>
   );
 }

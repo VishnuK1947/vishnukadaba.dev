@@ -1,0 +1,44 @@
+import { projects } from './projects';
+import { workExperience } from './workExperience';
+
+/** What a hover card shows. */
+export interface Card {
+  image: string;
+  /** Logos sit centered at their own size; pictures show whole, at the card's width. */
+  imageKind: 'logo' | 'screenshot';
+  description?: string;
+  caption?: string;
+}
+
+/** One line in the work or projects list. */
+export interface Row {
+  name: string;
+  detail?: string;
+  note: string;
+  link: string;
+  card: Card;
+}
+
+/** The photo behind the name at the top. */
+export const portrait: Card = { image: '/previews/vishnu.jpg', imageKind: 'screenshot' };
+
+export const workRows: Row[] = workExperience.map(item => ({
+  name: item.company,
+  detail: item.role,
+  note: item.period,
+  link: item.link,
+  card: { image: item.logo, imageKind: 'logo', description: item.description },
+}));
+
+export const projectRows: Row[] = projects.map(project => ({
+  name: project.name,
+  detail: project.tagline,
+  note: project.note,
+  link: project.url,
+  card: {
+    image: project.image,
+    imageKind: 'screenshot',
+    description: project.description,
+    caption: project.achievement,
+  },
+}));

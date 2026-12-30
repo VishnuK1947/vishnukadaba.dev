@@ -1,6 +1,6 @@
-export { Navbar } from './Navbar';
 export { Bio } from './Bio';
 export { WorkExperience } from './WorkExperience';
-export { InvolvementExperience } from './InvolvementExperience';
 export { Projects } from './Projects';
+export { SocialLinks } from './SocialLinks';
+export { HoverCardPage } from './HoverCard';
 export { NotFound } from './NotFound';

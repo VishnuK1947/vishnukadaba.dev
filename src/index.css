@@ -38,33 +38,90 @@
 }
 
 @layer base {
+  :root {
+    --ink: #4c4833;
+    --stone: #757058;
+    --line: #dedbcf;
+    --paper: #f7f6f1;
+    /* The manta, and the accent everywhere else. */
+    --manta: #17696e;
+  }
   * {
     @apply border-border;
   }
   body {
-    @apply bg-background text-foreground font-instrument-serif;
-    font-feature-settings: "rlig" 1, "calt" 1;
+    @apply overflow-x-clip bg-background text-sm leading-7 tracking-[0.03em] text-ink antialiased;
+  }
+  a:focus-visible,
+  button:focus-visible {
+    @apply outline outline-1 outline-offset-4 outline-manta;
   }
 }
 
-/* Custom utility classes */
-.dotted-link {
-  @apply inline-flex border-b border-dotted border-muted-foreground hover:border-solid;
-}
+@layer components {
+  /* Centered, but shifted left when needed so the hover card fits on the right. */
+  .page-column {
+    --gutter: 72px;
+    @apply relative px-6 pb-[72px] pt-[72px];
+  }
+  .band {
+    @apply mb-[72px] grid;
+  }
+  .label {
+    @apply text-xs leading-[40px] tracking-[0.2em] text-stone;
+  }
+  .card {
+    @apply border border-line bg-white p-3 text-xs leading-[22px];
+  }
+  .card-floating {
+    @apply pointer-events-none invisible absolute right-6 top-0 z-10 w-60 opacity-0;
+    transition: opacity 0.18s, top 0.22s cubic-bezier(0.2, 0.7, 0.2, 1), visibility 0s 0.18s;
+  }
+  .card-floating.is-open {
+    @apply visible opacity-100;
+    transition-delay: 0s;
+  }
+  .reveal {
+    transition: opacity 0.7s, transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+  .intro .reveal {
+    opacity: 0;
+    transform: translateY(8px);
+  }
 
-.section-heading {
-  @apply text-2xl font-medium mb-8 font-instrument-serif;
-}
+  @screen page {
+    .page-column {
+      @apply mx-auto w-[744px] px-0 pb-[104px] pt-36;
+    }
+    .band {
+      @apply mb-[104px] grid-cols-[144px_1fr];
+      column-gap: var(--gutter);
+    }
+    .card-floating {
+      @apply right-0;
+    }
+  }
+  @screen aside {
+    .page-column {
+      margin-left: max(24px, min(calc(50vw - 372px), calc(100vw - 1044px)));
+    }
+    .card-floating {
+      left: calc(100% + 36px);
+      right: auto;
+    }
+  }
+  @screen roomy {
+    .page-column {
+      --gutter: 144px;
+      width: 816px;
+      margin-left: max(24px, min(calc(50vw - 408px), calc(100vw - 1116px)));
+    }
+  }
 
-.card-hover {
-  @apply transition-colors hover:bg-accent;
-}
-
-/* Add this to your existing CSS */
-.backdrop-blur-sm {
-  backdrop-filter: blur(8px);
-}
-
-.bg-card\/60 {
-  background-color: hsl(var(--card) / 0.6);
+  @media (prefers-reduced-motion: reduce) {
+    .reveal,
+    .card-floating {
+      transition: none;
+    }
+  }
 }

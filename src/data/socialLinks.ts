@@ -1,42 +1,60 @@
-import { Github, Mail, Linkedin, LucideIcon } from 'lucide-react';
-import { createLucideIcon } from 'lucide-react';
-
-export const XIcon = createLucideIcon('X', [
-  [
-    'path',
-    {
-      d: 'M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z',
-      stroke: 'none',
-      fill: 'currentColor',
-    },
-  ],
-]);
+import type { Card } from './cards';
 
 interface SocialLink {
-  icon: LucideIcon;
   href: string;
   label: string;
+  card: Card;
 }
 
 export const socialLinks: SocialLink[] = [
   {
-    icon: Github,
     href: 'https://github.com/VishnuK1947',
-    label: 'GitHub',
+    label: 'github',
+    card: {
+      image: '/previews/github.jpg',
+      imageKind: 'screenshot',
+      description: 'My code and side projects.',
+      caption: 'VishnuK1947',
+    },
   },
   {
-    icon: XIcon,
     href: 'https://x.com/vishnukadaba',
-    label: 'Twitter',
+    label: 'x',
+    card: {
+      image: '/previews/x.jpg',
+      imageKind: 'screenshot',
+      description: 'Where I post.',
+      caption: '@vishnukadaba',
+    },
   },
   {
-    icon: Linkedin,
     href: 'https://www.linkedin.com/in/vishnu-swarup-kadaba/',
-    label: 'LinkedIn',
+    label: 'linkedin',
+    card: {
+      image: '/previews/linkedin.jpg',
+      imageKind: 'screenshot',
+      description: 'My work history, in more detail.',
+      caption: 'vishnu-swarup-kadaba',
+    },
   },
   {
-    icon: Mail,
     href: 'mailto:vkadaba@usc.edu',
-    label: 'Email',
+    label: 'email',
+    card: {
+      image: '/previews/email.svg',
+      imageKind: 'logo',
+      description: 'Say hello.',
+      caption: 'vkadaba@usc.edu',
+    },
+  },
+  {
+    href: '/llms.txt',
+    label: 'for agents',
+    card: {
+      image: '/previews/agents.jpg',
+      imageKind: 'screenshot',
+      description: 'My profile as plain text, for AI agents to read.',
+      caption: 'llms.txt',
+    },
   },
 ];

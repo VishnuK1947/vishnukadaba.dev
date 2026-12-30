@@ -11,6 +11,11 @@ module.exports = {
     },
     extend: {
       colors: {
+        ink: "var(--ink)",
+        stone: "var(--stone)",
+        line: "var(--line)",
+        paper: "var(--paper)",
+        manta: "var(--manta)",
         border: "hsl(var(--border))",
         input: "hsl(var(--input))",
         ring: "hsl(var(--ring))",
@@ -65,13 +70,12 @@ module.exports = {
         "accordion-up": "accordion-up 0.2s ease-out",
       },
       fontFamily: {
-        "instrument-sans": ["Instrument Sans", "sans-serif"],
-        "instrument-serif": ["Instrument Serif", "serif"],
-        'space-grotesk': ['Space Grotesk', 'sans-serif'],
-        'share-tech': ['Share Tech', 'monospace'],
-        'orbitron': ['Orbitron', 'sans-serif'],
-        'dm-sans': ['DM Sans', 'sans-serif'],
-        'manrope': ['Manrope', 'sans-serif'],
+        sans: ["Zen Maru Gothic", "Hiragino Maru Gothic ProN", "sans-serif"],
+      },
+      screens: {
+        page: "792px",
+        aside: "1068px",
+        roomy: "1140px",
       },
     },
   },

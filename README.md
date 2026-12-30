@@ -11,7 +11,7 @@ into `dist/index.html` and `dist/404.html`. Content updates in `src` are include
 automatically on each build; no separate HTML copy needs maintenance.
 
 The client hydrates this HTML to enable animations and interactions. A no-JavaScript
-style fallback makes the content visible without running the animations.
+style fallback shows the full project list. The intro only hides the page when its script runs.
 `public/llms.txt` remains a separate static profile and should be kept in sync.
 
 Use `pnpm preview` to inspect the production homepage locally. Vercel serves
