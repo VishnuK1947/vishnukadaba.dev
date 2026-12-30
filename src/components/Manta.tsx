@@ -67,14 +67,17 @@ export function Manta() {
     if (page.classList.contains('intro')) {
       const box = canvas.getBoundingClientRect();
       canvas.style.visibility = 'hidden';
-      page.dataset.introReady = 'true';
+      page.dataset.introPlaying = 'true';
       stopIntro = playIntro({
         canvas: introRef.current!,
         target: { x: box.left + box.width / 2, y: box.top + box.height / 2 },
         color,
         ink: styles.getPropertyValue('--ink').trim(),
         onReveal: () => page.classList.remove('intro'),
-        onLand: rest,
+        onLand: () => {
+          delete page.dataset.introPlaying;
+          rest();
+        },
       });
     } else {
       rest();

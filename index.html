@@ -35,7 +35,7 @@
         // Never leave the page hidden if the app fails to load. Once the intro has taken over, it
         // reveals the page itself, even if it had to wait for a background tab to be opened.
         setTimeout(function () {
-          if (!page.dataset.introReady) page.classList.remove('intro');
+          if (!page.dataset.introPlaying) page.classList.remove('intro');
         }, 5000);
       })();
     </script>
