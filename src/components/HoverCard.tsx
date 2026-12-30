@@ -27,7 +27,7 @@ export function CardContent({ card }: { card: Card }) {
         <img src={card.image} alt="" className="w-full" />
       )}
       {card.description && <p className="mt-3">{card.description}</p>}
-      {card.caption && <p className="mt-1.5 lowercase text-manta">{card.caption}</p>}
+      {card.caption && <p className="mt-1.5 lowercase text-manta first-of-type:mt-3">{card.caption}</p>}
     </>
   );
 }

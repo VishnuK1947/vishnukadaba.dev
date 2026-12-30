@@ -13,7 +13,6 @@ export const socialLinks: SocialLink[] = [
     card: {
       image: '/previews/github.jpg',
       imageKind: 'screenshot',
-      description: 'My code and side projects.',
       caption: 'VishnuK1947',
     },
   },
@@ -23,7 +22,6 @@ export const socialLinks: SocialLink[] = [
     card: {
       image: '/previews/x.jpg',
       imageKind: 'screenshot',
-      description: 'Where I post.',
       caption: '@vishnukadaba',
     },
   },
@@ -33,7 +31,6 @@ export const socialLinks: SocialLink[] = [
     card: {
       image: '/previews/linkedin.jpg',
       imageKind: 'screenshot',
-      description: 'My work history, in more detail.',
       caption: 'vishnu-swarup-kadaba',
     },
   },
@@ -43,7 +40,6 @@ export const socialLinks: SocialLink[] = [
     card: {
       image: '/previews/email.svg',
       imageKind: 'logo',
-      description: 'Say hello.',
       caption: 'vkadaba@usc.edu',
     },
   },
@@ -53,7 +49,6 @@ export const socialLinks: SocialLink[] = [
     card: {
       image: '/previews/agents.jpg',
       imageKind: 'screenshot',
-      description: 'My profile as plain text, for AI agents to read.',
       caption: 'llms.txt',
     },
   },
