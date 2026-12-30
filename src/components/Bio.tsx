@@ -49,7 +49,8 @@ export function Bio() {
         </p>
         <p>
           My mission is to build things that deeply impact millions of people, bringing the world closer and forward. I
-          really care about taste. To me it's a way of paying attention, and I'm always inspired by it.
+          really care about taste in engineering. To me, taste is attention made visible, and it's the biggest leverage there
+          is.
         </p>
       </div>
     </section>
