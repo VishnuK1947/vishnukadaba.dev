@@ -16,6 +16,7 @@ export interface Row {
   detail?: string;
   note: string;
   link: string;
+  hideVisit?: boolean;
   card: Card;
 }
 
@@ -35,6 +36,7 @@ export const projectRows: Row[] = projects.map(project => ({
   detail: project.tagline,
   note: project.note,
   link: project.url,
+  hideVisit: project.hideVisit,
   card: {
     image: project.image,
     imageKind: 'screenshot',

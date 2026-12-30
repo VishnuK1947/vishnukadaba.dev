@@ -45,14 +45,16 @@ export function RowList({ rows, visibleCount = rows.length }: { rows: Row[]; vis
               <CardContent card={row.card} />
               <AsciiBorder />
               {/* The invisible edge makes it easier to tap. */}
-              <a
-                href={row.link}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="relative mt-1.5 inline-block text-manta underline underline-offset-4 after:absolute after:-inset-2.5"
-              >
-                visit
-              </a>
+              {!row.hideVisit && (
+                <a
+                  href={row.link}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="relative mt-1.5 inline-block text-manta underline underline-offset-4 after:absolute after:-inset-2.5"
+                >
+                  visit
+                </a>
+              )}
             </div>
           )}
         </li>

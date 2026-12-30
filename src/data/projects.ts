@@ -7,6 +7,8 @@ export interface Project {
   url: string;
   image: string;
   achievement?: string;
+  /** Leaves "visit" out of the card on touch, for projects without a page of their own. */
+  hideVisit?: boolean;
 }
 
 export const projects: Project[] = [
@@ -63,6 +65,7 @@ export const projects: Project[] = [
     url: 'https://github.com/VishnuK1947',
     image: '/previews/handover.jpg',
     achievement: 'SEP Demo Day Winner',
+    hideVisit: true,
   },
   {
     name: 'PalmLabs',
