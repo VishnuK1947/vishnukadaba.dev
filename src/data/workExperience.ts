@@ -14,7 +14,7 @@ export const workExperience: WorkExperienceItem[] = [
     period: 'Summer 2026',
     logo: '/previews/google.svg',
     link: 'https://www.google.com/ai',
-    description: 'Personalized finance and credit card experiences inside AI Mode.',
+    description: 'Worked on personal finance tool calls for AI Mode.',
   },
   {
     company: 'Lemma',
