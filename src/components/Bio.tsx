@@ -49,8 +49,12 @@ export function Bio() {
         </p>
         <p>
           My mission is to build things that deeply impact millions of people, bringing the world closer and forward. I
-          really care about taste in engineering. What you pay attention to becomes what you build, and that's
-          the biggest leverage there is.
+          am inspired by taste: what you pay attention to becomes what you build, and that's the biggest leverage there
+          is.
+        </p>
+        <p>
+          The manta is here as a reminder that a being can know itself in the silence of the deep, with no audience, and
+          still be complete.
         </p>
       </div>
     </section>
