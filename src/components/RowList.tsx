@@ -3,15 +3,8 @@ import type { Row } from '../data/cards';
 import { AsciiBorder } from './AsciiBorder';
 import { CardContent, CardLink } from './HoverCard';
 
-interface RowListProps {
-  rows: Row[];
-  visibleCount?: number;
-  /** On touch, a tap opens the card under its row, until that row is tapped again, instead of following the link. */
-  expandOnTap?: boolean;
-}
-
-/** Rows that link out and open a card on hover. */
-export function RowList({ rows, visibleCount = rows.length, expandOnTap = false }: RowListProps) {
+/** Rows that link out and open a card. On touch, a tap opens the card under its row until that row is tapped again. */
+export function RowList({ rows, visibleCount = rows.length }: { rows: Row[]; visibleCount?: number }) {
   const [expanded, setExpanded] = useState<string[]>([]);
 
   const toggle = (name: string) =>
@@ -31,7 +24,7 @@ export function RowList({ rows, visibleCount = rows.length, expandOnTap = false 
             href={row.link}
             card={row.card}
             className="group grid grid-cols-[1fr_auto] gap-x-3 leading-[48px] page:grid-cols-[120px_1fr_auto] page:gap-x-6 page:leading-[40px]"
-            onTap={expandOnTap ? () => toggle(row.name) : undefined}
+            onTap={() => toggle(row.name)}
           >
             <span
               className={`whitespace-nowrap transition-colors group-hover:text-manta group-focus-visible:text-manta ${
@@ -51,7 +44,13 @@ export function RowList({ rows, visibleCount = rows.length, expandOnTap = false 
             <div className="card relative mb-5 mt-1 max-w-[360px]">
               <CardContent card={row.card} />
               <AsciiBorder />
-              <a href={row.link} target="_blank" rel="noopener noreferrer" className="block leading-[44px] text-manta">
+              {/* The invisible edge makes it easier to tap. */}
+              <a
+                href={row.link}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="relative mt-1.5 inline-block text-manta underline underline-offset-4 after:absolute after:-inset-2.5"
+              >
                 visit
               </a>
             </div>

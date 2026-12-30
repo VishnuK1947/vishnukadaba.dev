@@ -10,7 +10,7 @@ export function Projects() {
 
   return (
     <Section id="projects" label="projects">
-      <RowList rows={projectRows} visibleCount={expanded ? projectRows.length : INITIAL_COUNT} expandOnTap />
+      <RowList rows={projectRows} visibleCount={expanded ? projectRows.length : INITIAL_COUNT} />
       <button
         type="button"
         data-more

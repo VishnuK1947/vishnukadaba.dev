@@ -20,8 +20,8 @@ export function CardContent({ card }: { card: Card }) {
   return (
     <>
       {card.imageKind === 'logo' ? (
-        <div className="flex aspect-[3/2] items-center justify-center bg-paper">
-          <img src={card.image} alt="" className="h-16 w-16 rounded-xl object-contain" />
+        <div className="flex h-24 items-center justify-center bg-paper">
+          <img src={card.image} alt="" className="h-12 w-12 rounded-lg object-contain" />
         </div>
       ) : (
         <img src={card.image} alt="" className="w-full" />
