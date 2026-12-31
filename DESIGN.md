@@ -15,7 +15,7 @@ hidden until you ask for it.
 - **Never in the way.** The intro can be skipped, and the page works without JavaScript, without motion
   and for AI agents.
 - **Japanese only where it means something.** The site uses two words: マンタ, "manta", in the intro
-  and 間, "ma", in the bio.
+  and 用の美, "yo no bi" (beauty in use), in the bio.
 
 ## Color
 
