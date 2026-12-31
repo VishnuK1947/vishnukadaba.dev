@@ -46,8 +46,9 @@ export function Manta() {
 
     const rest = () => {
       canvas.style.visibility = '';
-      if (still) draw(0);
-      else frame = requestAnimationFrame(idle);
+      // Draw right away: the intro clears its manta in this same frame, and waiting for the next one shows a gap.
+      draw(still ? 0 : performance.now());
+      if (!still) frame = requestAnimationFrame(idle);
     };
 
     const movePointer = (event: PointerEvent) => {
