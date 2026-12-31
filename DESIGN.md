@@ -5,6 +5,8 @@ hidden until you ask for it.
 
 ## Principles
 
+- **Ma (間), meaningful emptiness.** Empty space is part of the design, not what's left over. It gives each
+  thing room to be noticed and sets the pace of the page. Before filling a gap, ask what the gap is doing.
 - **Quiet first.** Rows are short. Pictures and descriptions live in cards that open on hover or tap.
 - **One accent.** The manta's teal is the only accent. Brand colors appear only on company names in the bio
   and inside cards.
@@ -12,7 +14,7 @@ hidden until you ask for it.
   or ASCII look. Nothing else is decorated.
 - **Never in the way.** The intro can be skipped, and the page works without JavaScript, without motion
   and for AI agents.
-- **Japanese only where it means something.** The one word used is マンタ, "manta".
+- **Japanese only where it means something.** The one word on the site is マンタ, "manta".
 
 ## Color
 
