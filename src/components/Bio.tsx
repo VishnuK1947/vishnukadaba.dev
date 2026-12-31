@@ -1,20 +1,18 @@
 import type { ReactNode } from 'react';
-import { portrait, projectRows, workRows } from '../data/cards';
+import { portrait, projectRows, workRows, yoNoBi } from '../data/cards';
 import { BrandName } from './BrandName';
 import { CardLink, CardText } from './HoverCard';
 import { Manta } from './Manta';
 
 const rows = [...workRows, ...projectRows];
+const linkStyle =
+  'border-b border-line transition-colors hover:border-manta hover:text-manta focus-visible:text-manta';
 
 /** Links a name in the bio to the same place, with the same card, as its row below. */
 function BioLink({ row: name, children = name }: { row: string; children?: ReactNode }) {
   const row = rows.find(item => item.name === name)!;
   return (
-    <CardLink
-      href={row.link}
-      card={row.card}
-      className="border-b border-line transition-colors hover:border-manta hover:text-manta focus-visible:text-manta"
-    >
+    <CardLink href={row.link} card={row.card} className={linkStyle}>
       {children}
     </CardLink>
   );
@@ -49,8 +47,11 @@ export function Bio() {
         </p>
         <p>
           I grew up building ramps and railings at home: you notice what makes a day harder, fix it, and everyone
-          forgets it was ever there. My mission is to build and invest in things you can put your whole weight on, whose
-          beauty is in being used: yo no bi (<span lang="ja">用の美</span>).
+          forgets it was ever there. My mission is to build and invest in things you can put your whole weight on, whose{' '}
+          <CardLink href={yoNoBi.link} card={yoNoBi.card} className={linkStyle}>
+            beauty is in being used
+          </CardLink>
+          .
         </p>
       </div>
     </section>

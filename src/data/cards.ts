@@ -23,6 +23,12 @@ export interface Row {
 /** The photo behind the name at the top. */
 export const portrait: Card = { image: '/previews/vishnu.jpg', imageKind: 'screenshot' };
 
+/** The idea behind the last line of the bio. */
+export const yoNoBi = {
+  link: 'https://souworldjapan.com/blogs/philosophy/yo-no-bi-japanese-philosophy-beauty-function-mingei',
+  card: { image: '/previews/yo-no-bi.jpg', imageKind: 'screenshot', caption: 'yo no bi (用の美)' } satisfies Card,
+};
+
 export const workRows: Row[] = workExperience.map(item => ({
   name: item.company,
   detail: item.role,
