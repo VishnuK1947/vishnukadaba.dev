@@ -48,9 +48,10 @@ export function Bio() {
           <BioLink row="IdeaVine" /> for thousands of users.
         </p>
         <p>
-          My mission is to build things that deeply impact millions of people, bringing the world closer and forward. I
-          am inspired by taste: what you pay attention to becomes what you build, and that's the biggest leverage there
-          is.
+          I grew up building ramps and railings at home, where you learn to notice the small things that make a day
+          harder. What you pay attention to becomes what you build, and my mission is to build things you can put your
+          whole weight on without thinking about it. What I hope they leave behind is ma (<span lang="ja">間</span>), the
+          space a good thing opens up for the person using it. It's how I build, and how I invest.
         </p>
       </div>
     </section>

@@ -8,7 +8,7 @@ test('homepage ships profile, work, projects, and links in initial HTML', async 
   for (const section of ['about', 'work', 'projects', 'links']) {
     assert.ok(html.includes(`id="${section}"`), `Missing section: ${section}`);
   }
-  for (const text of ['Vishnu Kadaba', 'My mission', 'AI Mode', 'Vellum', 'NightShift']) {
+  for (const text of ['Vishnu Kadaba', 'my mission', 'AI Mode', 'Vellum', 'NightShift']) {
     assert.ok(html.includes(text), `Missing content: ${text}`);
   }
   assert.ok(html.includes('href="/llms.txt"'));

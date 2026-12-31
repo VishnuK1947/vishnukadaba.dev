@@ -14,7 +14,8 @@ hidden until you ask for it.
   or ASCII look. Nothing else is decorated.
 - **Never in the way.** The intro can be skipped, and the page works without JavaScript, without motion
   and for AI agents.
-- **Japanese only where it means something.** The one word on the site is マンタ, "manta".
+- **Japanese only where it means something.** The site uses two words: マンタ, "manta", in the intro
+  and 間, "ma", in the bio.
 
 ## Color
 
