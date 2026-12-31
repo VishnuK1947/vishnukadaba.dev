@@ -49,9 +49,8 @@ export function Bio() {
         </p>
         <p>
           I grew up building ramps and railings at home: you notice what makes a day harder, fix it, and everyone
-          forgets it was ever there. What you pay attention to becomes what you build. My mission is to build and invest
-          in things you can put your whole weight on, whose beauty is in being used: yo no bi (
-          <span lang="ja">用の美</span>).
+          forgets it was ever there. My mission is to build and invest in things you can put your whole weight on, whose
+          beauty is in being used: yo no bi (<span lang="ja">用の美</span>).
         </p>
       </div>
     </section>
