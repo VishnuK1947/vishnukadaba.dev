@@ -48,9 +48,10 @@ export function Bio() {
           <BioLink row="IdeaVine" /> for thousands of users.
         </p>
         <p>
-          I grew up building ramps and railings at home, where you notice the small things that make a day harder. What
-          you pay attention to becomes what you build. My mission is to build and invest in things you can put your
-          whole weight on, that leave behind ma (<span lang="ja">間</span>), the space a good thing opens up.
+          I grew up building ramps and railings at home: you notice what makes a day harder, fix it, and everyone
+          forgets it was ever there. What you pay attention to becomes what you build. My mission is to build and invest
+          in things you can put your whole weight on, that leave behind ma (<span lang="ja">間</span>), the space they
+          open up.
         </p>
       </div>
     </section>
