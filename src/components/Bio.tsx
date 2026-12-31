@@ -30,7 +30,7 @@ export function Bio() {
             Vishnu Kadaba
           </CardText>
         </h1>
-        <p>Based in Los Angeles. Senior studying CECS at USC on a full scholarship.</p>
+        <p>Based in Los Angeles. Senior studying CECS at USC on a full merit scholarship.</p>
         <p>
           I've worked in engineering at{' '}
           <BioLink row="Google">
