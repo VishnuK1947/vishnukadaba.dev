@@ -10,8 +10,8 @@ hidden until you ask for it.
 - **Quiet first.** Rows are short. Pictures and descriptions live in cards that open on hover or tap.
 - **One accent.** The manta's teal is the only accent. Brand colors appear only on company names in the bio
   and inside cards.
-- **Dots and characters.** The manta, the intro, the card borders and the favicon all share the same dither
-  or ASCII look. Nothing else is decorated.
+- **Dots and characters.** The manta, the intro and the card borders all share the same dither or ASCII
+  look. Nothing else is decorated.
 - **Never in the way.** The intro can be skipped, and the page works without JavaScript, without motion
   and for AI agents.
 - **Japanese only where it means something.** The site uses two words: マンタ, "manta", in the intro
@@ -19,8 +19,7 @@ hidden until you ask for it.
 
 ## Color
 
-Defined in `src/index.css` and exposed as Tailwind colors. To change the accent, change `--manta`; the
-favicon has its own copy of the color.
+Defined in `src/index.css` and exposed as Tailwind colors. To change the accent, change `--manta`.
 
 | Token | Value | Used for |
 | --- | --- | --- |
@@ -30,7 +29,7 @@ favicon has its own copy of the color.
 | `paper` | `#f7f6f1` | Background behind logos in cards |
 | `manta` | `#17696e` | The manta, hover and focus, captions, "visit" |
 
-The page background is white. There is no dark mode; only the favicon adapts.
+The page background is white. There is no dark mode.
 
 ## Type
 
@@ -118,9 +117,7 @@ border. It takes 0.7s (`AsciiBorder.tsx`).
 
 ### Favicon
 
-The same manta on a 32 × 32 grid, with a checkered dither through the whole body and a thicker tail so it
-survives at 16px. The SVG switches to `#7cc4c6` in dark mode. The PNG is a teal fallback. Both files
-were made once from the manta's shape and are not part of the build, so change them together.
+A sheet of crumpled paper (`public/favicon-paper.png`).
 
 ## Accessibility
 
